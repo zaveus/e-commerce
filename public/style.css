@@ -485,3 +485,598 @@
     opacity: 0.6;
     cursor: not-allowed;
 }
+
+
+/* Administrator Login */
+
+.admin-login-wrapper {
+    max-width: 400px;
+    margin: 60px auto;
+}
+
+.admin-login-form {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.admin-login-form label {
+    font-size: 14px;
+    font-weight: bold;
+}
+
+.admin-login-form input {
+    padding: 12px;
+    border: 1px solid #d5d5d5;
+    border-radius: 6px;
+    font-size: 15px;
+}
+
+.admin-login-form input:focus {
+    outline: 1px solid #263a30;
+}
+/* Administrator Logout */
+
+.logout-button {
+    background-color: transparent;
+    color: white;
+    padding: 10px 16px;
+    border: 1px solid #ffffff50;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 14px;
+}
+
+.logout-button:hover {
+    background-color: #ffffff15;
+}
+
+
+/* Administrator Product Management */
+
+.admin-products {
+    background-color: white;
+    border: 1px solid #e0e0dc;
+    border-radius: 10px;
+    padding: 24px;
+    margin-top: 24px;
+}
+
+.admin-section-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+}
+
+.admin-section-header h2 {
+    font-family: Georgia, serif;
+    color: #263a30;
+    margin: 0;
+}
+
+.admin-button {
+    background-color: #263a30;
+    color: white;
+    border: none;
+    border-radius: 6px;
+    padding: 10px 16px;
+    cursor: pointer;
+}
+
+.admin-button:hover {
+    background-color: #3d594b;
+}
+
+/* Inventory Table */
+
+.inventory-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 14px;
+}
+
+.inventory-table th {
+    background-color: #263a30;
+    color: white;
+    text-align: left;
+    padding: 14px 10px;
+}
+
+.inventory-table td {
+    padding: 12px 10px;
+    border-bottom: 1px solid #e0e0dc;
+    vertical-align: middle;
+}
+
+.inventory-table tr:hover {
+    background-color: #f7f7f4;
+}
+
+.inventory-table img {
+    width: 45px;
+    height: 65px;
+    object-fit: contain;
+}
+
+/* Product Status */
+
+.status-active {
+    color: #287343;
+    font-weight: bold;
+}
+
+.status-inactive {
+    color: #a33c3c;
+    font-weight: bold;
+}
+
+/* Product Actions */
+
+.admin-actions {
+    white-space: nowrap;
+}
+
+.edit-button,
+.remove-button {
+    background-color: white;
+    padding: 7px 10px;
+    border-radius: 5px;
+    cursor: pointer;
+}
+
+.edit-button {
+    color: #263a30;
+    border: 1px solid #263a30;
+}
+
+.edit-button:hover {
+    background-color: #263a30;
+    color: white;
+}
+
+.remove-button {
+    color: #a33c3c;
+    border: 1px solid #a33c3c;
+}
+
+.remove-button:hover {
+    background-color: #a33c3c;
+    color: white;
+}
+
+
+
+/* Administrator Book Form */
+
+.book-form {
+    background-color: #f7f7f4;
+    border: 1px solid #e0e0dc;
+    border-radius: 10px;
+    padding: 24px;
+    margin-bottom: 30px;
+}
+
+.book-form h2 {
+    font-family: Georgia, serif;
+    color: #263a30;
+    margin-top: 0;
+}
+
+.book-form-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 16px;
+}
+
+.book-form label {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    font-size: 14px;
+    font-weight: bold;
+}
+
+.book-form input:not([type="checkbox"]),
+.book-form textarea {
+    box-sizing: border-box;
+    width: 100%;
+    padding: 10px;
+    border: 1px solid #d5d5d5;
+    border-radius: 6px;
+    font-family: Arial, sans-serif;
+    font-size: 14px;
+}
+
+.book-form textarea {
+    resize: vertical;
+}
+
+.book-form > label {
+    margin-top: 16px;
+}
+
+.book-form .featured-checkbox {
+    flex-direction: row;
+    align-items: center;
+}
+
+.book-form-actions {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-top: 20px;
+}
+
+.admin-actions form {
+    display: inline-block;
+    margin: 0;
+}
+
+.admin-button,
+.edit-button {
+    display: inline-block;
+    text-decoration: none;
+}
+
+.product-message {
+    background-color: #f0f3f0;
+    color: #263a30;
+    border: 1px solid #c5d3c8;
+    padding: 12px;
+    border-radius: 6px;
+}
+
+
+/* Catalog Search and Filters */
+
+.catalog-filters {
+    display: flex;
+    align-items: flex-end;
+    gap: 15px;
+    padding: 20px;
+    margin-bottom: 20px;
+    background-color: white;
+    border: 1px solid #e0e0dc;
+    border-radius: 10px;
+}
+
+.catalog-filters label {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    font-size: 14px;
+    font-weight: bold;
+}
+
+.catalog-filters label:first-child {
+    flex: 1;
+}
+
+.catalog-filters input,
+.catalog-filters select {
+    padding: 10px;
+    border: 1px solid #d5d5d5;
+    border-radius: 6px;
+    background-color: white;
+    font-size: 14px;
+}
+
+.catalog-filters button,
+.catalog-filters a {
+    padding: 10px 16px;
+}
+
+.catalog-results {
+    color: #666;
+    font-size: 14px;
+    margin-bottom: 20px;
+}
+
+/* Product Description */
+
+.store-page .book-card .book-description {
+    font-size: 13px;
+    font-weight: normal;
+    line-height: 1.5;
+    color: #666;
+    margin: 10px 0 20px;
+}
+
+
+/* Final Storefront Styling */
+
+.store-page {
+    font-size: 14px;
+}
+
+.store-page header {
+    padding: 16px 5%;
+}
+
+.store-page header h1 {
+    font-size: 28px;
+}
+
+.store-page header a {
+    font-size: 14px;
+}
+
+/* Product Sections */
+
+.store-page #featured-items,
+.store-page #all-items {
+    max-width: 1280px;
+    margin: 24px auto;
+    padding: 0 24px;
+}
+
+.store-page h2 {
+    font-size: 26px;
+    color: #263a30;
+    margin: 0 0 16px;
+}
+
+/* Product Grid and Cards */
+
+.store-page .books-container,
+.store-page .books-container-scroll {
+    grid-template-columns: repeat(auto-fill, minmax(205px, 1fr));
+    gap: 18px;
+}
+
+.store-page .book-card {
+    padding: 14px;
+    border-radius: 8px;
+}
+
+.store-page .book-card img {
+    height: 180px;
+    margin-bottom: 12px;
+}
+
+.store-page .book-card h3 {
+    font-size: 18px;
+    line-height: 1.25;
+    margin-bottom: 6px;
+}
+
+.store-page .book-card p {
+    font-size: 13px;
+    line-height: 1.4;
+    margin: 4px 0;
+}
+
+.store-page .book-card p:nth-of-type(2) {
+    font-size: 18px;
+}
+
+.store-page .book-card .book-description {
+    font-size: 13px;
+    line-height: 1.4;
+    margin: 8px 0 12px;
+}
+
+.store-page .book-card button {
+    padding: 9px;
+    font-size: 13px;
+}
+
+/* Search and Filter Controls */
+
+.store-page .catalog-filters {
+    display: grid;
+    grid-template-columns: minmax(0, 2fr) minmax(0, 1fr) minmax(0, 1fr) minmax(0, 1.3fr) auto auto;
+    align-items: end;
+    gap: 12px;
+    padding: 14px;
+    margin-bottom: 12px;
+}
+
+.store-page .catalog-filters label {
+    min-width: 0;
+    font-size: 13px;
+}
+
+.store-page .catalog-filters input,
+.store-page .catalog-filters select {
+    box-sizing: border-box;
+    width: 100%;
+    min-width: 0;
+    height: 36px;
+    padding: 7px 10px;
+    font-size: 13px;
+}
+
+.store-page .catalog-filters button,
+.store-page .catalog-filters a {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    box-sizing: border-box;
+    height: 36px;
+    padding: 8px 14px;
+    font-size: 13px;
+}
+
+.store-page .catalog-results {
+    font-size: 13px;
+    margin-bottom: 14px;
+}
+
+/* Store Introduction */
+
+.store-introduction {
+    background-color: #e7ece5;
+    text-align: center;
+    padding: 26px 24px;
+}
+
+.store-page .store-introduction h2 {
+    font-family: Georgia, serif;
+    font-size: 32px;
+    color: #263a30;
+    margin: 0 0 8px;
+}
+
+.store-introduction p {
+    font-size: 15px;
+    color: #59675d;
+    margin: 0 0 14px;
+}
+
+.store-introduction a {
+    display: inline-block;
+    background-color: #263a30;
+    color: white;
+    padding: 9px 18px;
+    border-radius: 6px;
+    text-decoration: none;
+    font-size: 14px;
+}
+
+.store-introduction a:hover {
+    background-color: #3d594b;
+}
+
+
+/* Shopping Cart Improvements */
+
+.cart-page:has(.cart-layout) .cart-wrapper {
+    max-width: 1280px;
+    margin: 30px auto;
+    padding: 0 24px;
+}
+
+.cart-wrapper h1 {
+    font-size: 28px;
+    margin-bottom: 8px;
+}
+
+.cart-description {
+    color: #666;
+    font-size: 14px;
+    margin-bottom: 24px;
+}
+
+.cart-layout {
+    grid-template-columns: 2fr 1fr;
+    gap: 24px;
+}
+
+/* Cart Items */
+
+.cart-item {
+    padding: 18px;
+    grid-template-columns: 100px 1fr;
+    gap: 8px 24px;
+    box-shadow: 0 2px 6px #00000005;
+}
+
+.cart-item img {
+    width: 100px;
+    height: 150px;
+}
+
+.cart-item h3 {
+    font-size: 20px;
+}
+
+.cart-item p {
+    font-size: 14px;
+    line-height: 1.5;
+}
+
+.cart-item-total {
+    font-size: 15px;
+}
+
+/* Quantity Controls */
+
+.quantity-controls {
+    gap: 10px;
+}
+
+.quantity-controls button {
+    min-width: 34px;
+    padding: 8px 12px;
+}
+
+.cart-quantity {
+    font-size: 15px;
+}
+
+/* Order Summary */
+
+.cart-layout .cart-summary {
+    padding: 24px;
+    box-shadow: 0 2px 6px #00000005;
+}
+
+.cart-layout .cart-summary h3 {
+    font-family: Georgia, serif;
+    font-size: 22px;
+    color: #263a30;
+    margin: 0 0 24px;
+}
+
+.cart-layout .cart-summary p {
+    font-size: 15px;
+    margin: 16px 0;
+}
+
+.cart-layout .cart-summary h2 {
+    font-size: 25px;
+    margin-bottom: 20px;
+}
+
+.cart-layout .checkout-button {
+    padding: 14px;
+    font-weight: bold;
+}
+
+
+/* Shared Website Header */
+
+.store-page header,
+.cart-header {
+    box-sizing: border-box;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    height: 72px;
+    padding: 0 5%;
+    background-color: #263a30;
+    color: white;
+}
+
+.store-page header h1,
+.cart-header h1 {
+    margin: 0;
+    font-family: Georgia, serif;
+    font-size: 28px;
+    font-weight: bold;
+    line-height: 1.2;
+}
+
+.store-page header a,
+.cart-header a,
+.cart-header .logout-button {
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+    font-size: 14px;
+    font-weight: normal;
+    padding: 10px 16px;
+    color: white;
+    background-color: transparent;
+    border: 1px solid #ffffff50;
+    border-radius: 6px;
+    text-decoration: none;
+    cursor: pointer;
+}
+
+.store-page header a:hover,
+.cart-header a:hover,
+.cart-header .logout-button:hover {
+    background-color: #ffffff15;
+}

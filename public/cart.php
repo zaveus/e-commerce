@@ -10,13 +10,18 @@
     $subtotal = 0;
 
     $stmt = $dbConnect->prepare(
-        "SELECT * FROM books WHERE id = :id"
+        "SELECT * FROM books
+        WHERE id = :id
+        AND is_active = TRUE"
     );
 
     foreach ($_SESSION['cart'] as $bookId => $quantity) {
         $stmt->execute(['id' => $bookId]);
         $book = $stmt->fetch();
-
+        if (!$book) {
+            unset($_SESSION['cart'][$bookId]);
+            continue;
+        }
         if ($book) {
             $book['quantity'] = $quantity;
             $book['item_total'] = $book['price'] * $quantity;
@@ -47,8 +52,9 @@
         </header>
         <main class="cart-wrapper">
             <h1>Shopping Cart</h1>
-
-            <a href="index.php" class="continue-shopping">< Continue Shopping</a>
+            <p class="cart-description">
+                Review your selected books before proceeding to checkout.
+            </p>
 
             <p id="empty-cart-message"
                 <?= !empty($cartItems) ? 'hidden' : '' ?>>
@@ -109,6 +115,7 @@
                 </div>
 
                 <div class="cart-summary">
+                    <h3>Order Summary</h3>
                     <p>
                         Subtotal: <span id="cart-subtotal">$<?= number_format($subtotal, 2) ?></span>
                     </p>

@@ -15,13 +15,18 @@ $books = [];
 $subtotal = 0;
 
 $stmt = $dbConnect->prepare(
-    "SELECT * FROM books WHERE id = :id"
+    "SELECT * FROM books
+     WHERE id = :id
+     AND is_active = TRUE"
 );
 
 foreach ($cart as $bookId => $quantity) {
     $stmt->execute(['id' => $bookId]);
     $book = $stmt->fetch();
-
+    if (!$book) {
+        header("Location: cart.php");
+        exit;
+    }
     if ($book) {
         $book['quantity'] = $quantity;
         $book['item_total'] = $book['price'] * $quantity;

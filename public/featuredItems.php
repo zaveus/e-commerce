@@ -3,7 +3,12 @@
     require_once "$baseDir/php/dbConnect.php";
 
     $query = "SELECT * FROM books WHERE is_featured = TRUE ORDER BY id";
-    $stmt = $dbConnect->query($query);
+    $stmt = $dbConnect->query(
+    "SELECT * FROM books
+     WHERE is_featured = TRUE
+     AND is_active = TRUE
+     ORDER BY id"
+    );
     $books = $stmt->fetchAll(PDO::FETCH_ASSOC);
 
 ?>
@@ -18,6 +23,9 @@
                 <p><?= htmlspecialchars($book['author']) ?></p>
                 <p>$<?= number_format($book['price'], 2) ?></p>
                 <p>Stock: <?= $book['stock'] ?></p>
+                <p class="book-description">
+                    <?= htmlspecialchars($book['description'] ?? '') ?>
+                </p>
                 <button type="button"
                         onclick="updateCart(<?= (int) $book['id'] ?>, 'add')">
                     Add to Cart

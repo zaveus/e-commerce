@@ -49,7 +49,9 @@
     if ($action === 'add') {
 
         $stmt = $dbConnect->prepare(
-            "SELECT stock FROM books WHERE id = :id"
+            "SELECT stock FROM books
+            WHERE id = :id
+            AND is_active = TRUE"
         );
 
         $stmt->execute(['id' => $bookId]);

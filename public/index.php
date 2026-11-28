@@ -23,7 +23,13 @@
                 (<span id="cart-count"><?= array_sum($_SESSION['cart']) ?></span>)
             </a>
         </header>
-
+        <section class="store-introduction">
+            <h2>Your Next Chapter Starts Here.</h2>
+            <p>
+                Discover timeless classics and explore your next favorite book.
+            </p>
+            <a href="#all-items">Browse Collection</a>
+        </section>
         <div id="featured-items">
             <?php require_once 'featuredItems.php'; ?>
         </div>

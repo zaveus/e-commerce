@@ -5,6 +5,8 @@ header("Content-Type: application/json");
 
 $baseDir = dirname(__DIR__, 2);
 require_once "$baseDir/php/dbConnect.php";
+require_once "$baseDir/php/sendEmail.php";
+
 
 // Validate request method
 if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
@@ -69,9 +71,10 @@ try {
     // Retrieve and lock book records
     $stmt = $dbConnect->prepare(
         "SELECT id, name, price, stock
-         FROM books
-         WHERE id = :id
-         FOR UPDATE"
+        FROM books
+        WHERE id = :id
+        AND is_active = TRUE
+        FOR UPDATE"
     );
 
     foreach ($cart as $bookId => $quantity) {
@@ -152,13 +155,6 @@ try {
     $_SESSION['cart'] = [];
     unset($_SESSION['checkout_csrf_token']);
 
-    echo json_encode([
-        'success' => true,
-        'message' => 'Order placed successfully!',
-        'order_id' => $orderId,
-        'total' => $total
-    ]);
-
 } catch (DomainException $e) {
     if ($dbConnect->inTransaction()) {
         $dbConnect->rollBack();
@@ -170,6 +166,8 @@ try {
         'success' => false,
         'message' => $e->getMessage()
     ]);
+
+    exit;
 
 } catch (Throwable $e) {
     if ($dbConnect->inTransaction()) {
@@ -184,4 +182,31 @@ try {
         'success' => false,
         'message' => 'Unable to process order.'
     ]);
+
+    exit;
 }
+
+// Send order notification
+$emailSent = false;
+
+try {
+    $emailSent = sendOrderEmail(
+        $orderId,
+        $email,
+        $books,
+        $subtotalCents,
+        $taxCents,
+        $total
+    );
+} catch (Throwable $e) {
+    error_log("Order email failed for order #$orderId");
+}
+
+// Return successful order response
+echo json_encode([
+    'success' => true,
+    'message' => 'Order placed successfully!',
+    'order_id' => $orderId,
+    'total' => $total,
+    'email_sent' => $emailSent
+]);
