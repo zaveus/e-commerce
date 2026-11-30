@@ -1,13 +1,15 @@
 <?php
-    require_once dirname(__DIR__, 2) . '/php/session.php';
-
-    header("Content-Type: application/json");
 
     $baseDir = dirname(__DIR__, 2);
+
+    require_once "$baseDir/php/session.php";
+
+    header("Content-Type: application/json");
+    header("Cache-Control: no-store");
+
     require_once "$baseDir/php/dbConnect.php";
     require_once "$baseDir/php/sendEmail.php";
-
-
+    require_once "$baseDir/php/rateLimit.php";
     // Validate request method
     if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
         http_response_code(405);
