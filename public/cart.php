@@ -1,5 +1,7 @@
 <?php
-    session_start();
+    require_once dirname(__DIR__) . '/php/session.php';
+
+    $_SESSION['cart_csrf_token'] ??= bin2hex(random_bytes(32));
 
     $baseDir = dirname(__DIR__);
     require_once "$baseDir/php/dbConnect.php";
@@ -41,6 +43,7 @@
 <!DOCTYPE html>
 <html lang="en">
     <head>
+        <meta name="csrf-token" content="<?= htmlspecialchars($_SESSION['cart_csrf_token']) ?>">
         <title>Shopping Cart</title>
         <link rel="stylesheet" href="style.css">
     </head>
@@ -117,17 +120,19 @@
                 <div class="cart-summary">
                     <h3>Order Summary</h3>
                     <p>
-                        Subtotal: <span id="cart-subtotal">$<?= number_format($subtotal, 2) ?></span>
+                        Subtotal:
+                        <span>$<span id="cart-subtotal"><?= number_format($subtotal, 2) ?></span></span>
                     </p>
 
                     <p>
-                        Tax (6.625%): <span id="cart-tax">$<?= number_format($tax, 2) ?></span>
+                        Tax (6.625%):
+                        <span>$<span id="cart-tax"><?= number_format($tax, 2) ?></span></span>
                     </p>
 
                     <h2>
-                        Total: <span id="cart-total">$<?= number_format($total, 2) ?></span>
+                        Total: $<span id="cart-total"><?= number_format($total, 2) ?></span>
                     </h2>
-                    <a href="checkout.php" class="checkout-button">
+                    <a href="checkout.php" id="checkout-button"  class="checkout-button" <?= empty($_SESSION['cart']) ? 'hidden' : '' ?> >
                         Proceed to Checkout
                     </a>
                 </div>

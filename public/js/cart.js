@@ -1,4 +1,3 @@
-
 let updatingCart = false;
 
 async function updateCart(bookId, action) {
@@ -8,12 +7,16 @@ async function updateCart(bookId, action) {
     updatingCart = true;
 
     try {
+        const csrfToken = document
+            .querySelector('meta[name="csrf-token"]')
+            .content;
+
         const response = await fetch("api/cart.php", {
             method: "POST",
-
             body: new URLSearchParams({
                 book_id: bookId,
-                action: action
+                action: action,
+                csrf_token: csrfToken
             })
         });
 
@@ -63,6 +66,8 @@ function updateCartDisplay(cart) {
             item.remove();
             return;
         }
+        
+        const checkoutButton = document.getElementById("checkout-button");
 
         // Calculate individual item total
         const itemTotal = priceCents * quantity;
@@ -104,12 +109,23 @@ function updateCartDisplay(cart) {
         totalElement.textContent = (total / 100).toFixed(2);
     }
 
+    // Check whether the cart is empty
+    const isCartEmpty =
+        document.querySelectorAll(".cart-item").length === 0;
+
     // Display empty cart message
     const emptyMessage =
         document.getElementById("empty-cart-message");
 
     if (emptyMessage) {
-        emptyMessage.hidden =
-            document.querySelectorAll(".cart-item").length > 0;
+        emptyMessage.hidden = !isCartEmpty;
+    }
+
+    // Hide checkout button when cart is empty
+    const checkoutButton =
+        document.getElementById("checkout-button");
+
+    if (checkoutButton) {
+        checkoutButton.hidden = isCartEmpty;
     }
 }

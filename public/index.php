@@ -1,5 +1,7 @@
 <?php
-    session_start();
+    require_once dirname(__DIR__) . '/php/session.php';
+
+    $_SESSION['cart_csrf_token'] ??= bin2hex(random_bytes(32));
 
     $baseDir = dirname(__DIR__);
     require_once "$baseDir/php/dbConnect.php";
@@ -10,6 +12,7 @@
 <!DOCTYPE html>
 <html lang="en">
     <head>
+        <meta name="csrf-token" content="<?= htmlspecialchars($_SESSION['cart_csrf_token']) ?>">
         <title>Books On The Go! E-Commerce Platform</title>
         <link rel="stylesheet" href="style.css">
     </head>
@@ -40,4 +43,8 @@
 
         <script src="js/cart.js"></script>
     </body>
+    <footer class="store-footer">
+        <p>&copy; 2026 Books On The Go!</p>
+        <a href="admin/login.php">Administrator Login</a>
+    </footer>
 </html>

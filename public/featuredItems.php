@@ -26,9 +26,11 @@
                 <p class="book-description">
                     <?= htmlspecialchars($book['description'] ?? '') ?>
                 </p>
-                <button type="button"
-                        onclick="updateCart(<?= (int) $book['id'] ?>, 'add')">
-                    Add to Cart
+                <button
+                    onclick="updateCart(<?= (int)$book['id'] ?>, 'add')"
+                    <?= (int)$book['stock'] <= 0 ? 'disabled' : '' ?>
+                >
+                    <?= (int)$book['stock'] <= 0 ? 'Out of Stock' : 'Add to Cart' ?>
                 </button>
             </div>
         <?php endforeach; ?>

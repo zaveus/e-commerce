@@ -1,4 +1,3 @@
-
 <?php
 
 // Retrieve search and filter parameters
@@ -195,13 +194,12 @@ $genres = $genreStmt->fetchAll(PDO::FETCH_COLUMN);
                 <p class="book-description">
                     <?= htmlspecialchars($book['description'] ?? '') ?>
                 </p>
-                <button type="button"
-                        onclick="updateCart(<?= (int) $book['id'] ?>, 'add')"
-                        <?= $book['stock'] <= 0 ? 'disabled' : '' ?>>
-
-                    <?= $book['stock'] <= 0 ? 'Out of Stock' : 'Add to Cart' ?>
-
-                </button>
+                    <button
+                        onclick="updateCart(<?= (int)$book['id'] ?>, 'add')"
+                        <?= (int)$book['stock'] <= 0 ? 'disabled' : '' ?>
+                    >
+                        <?= (int)$book['stock'] <= 0 ? 'Out of Stock' : 'Add to Cart' ?>
+                    </button>
             </div>
         <?php endforeach; ?>
     </div>

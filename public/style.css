@@ -1080,3 +1080,37 @@
 .cart-header .logout-button:hover {
     background-color: #ffffff15;
 }
+
+.store-footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 24px 5%;
+    margin-top: 40px;
+    background-color: #263a30;
+    color: white;
+    font-size: 13px;
+}
+
+.store-footer p {
+    margin: 0;
+}
+
+.store-footer a {
+    color: white;
+    text-decoration: none;
+}
+
+.store-footer a:hover {
+    text-decoration: underline;
+}
+
+.store-page .book-card button:disabled,
+.store-page .book-card button:disabled:hover {
+    background-color: #aaa;
+    cursor: not-allowed;
+}
+
+.checkout-button[hidden] {
+    display: none;
+}

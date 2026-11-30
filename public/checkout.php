@@ -1,5 +1,5 @@
 <?php
-session_start();
+require_once dirname(__DIR__) . '/php/session.php';
 
 $baseDir = dirname(__DIR__);
 require_once "$baseDir/php/dbConnect.php";

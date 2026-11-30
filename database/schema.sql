@@ -41,3 +41,10 @@ CREATE TABLE order_items (
     quantity INTEGER NOT NULL CHECK (quantity > 0),
     unit_price NUMERIC(10,2) NOT NULL CHECK (unit_price >= 0)
 );
+
+CREATE TABLE IF NOT EXISTS rate_limits (
+    scope VARCHAR(100) PRIMARY KEY,
+    attempts INTEGER NOT NULL DEFAULT 0,
+    window_started TIMESTAMPTZ NOT NULL
+        DEFAULT CURRENT_TIMESTAMP
+);

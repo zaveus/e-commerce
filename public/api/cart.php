@@ -1,94 +1,115 @@
 <?php
-    session_start();
 
-    header("Content-Type: application/json");
-    header("Cache-Control: no-store");
+$baseDir = dirname(__DIR__, 2);
 
-    $baseDir = dirname(__DIR__, 2);
-    require_once "$baseDir/php/dbConnect.php";
+require_once "$baseDir/php/session.php";
 
-    $_SESSION['cart'] ??= [];
+header("Content-Type: application/json");
+header("Cache-Control: no-store");
 
-    // Only accept POST requests
-    if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
-        http_response_code(405);
+require_once "$baseDir/php/dbConnect.php";
 
-        echo json_encode([
-            "success" => false,
-            "message" => "Method not allowed."
-        ]);
+$_SESSION['cart'] ??= [];
 
-        exit;
-    }
+// Only accept POST requests
+if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
+    http_response_code(405);
 
-    // Retrieve and validate input
-    $bookId = filter_input(
-        INPUT_POST,
-        'book_id',
-        FILTER_VALIDATE_INT
+    echo json_encode([
+        "success" => false,
+        "message" => "Method not allowed."
+    ]);
+
+    exit;
+}
+
+// Validate CSRF token
+$token = $_POST['csrf_token'] ?? '';
+$sessionToken = $_SESSION['cart_csrf_token'] ?? '';
+
+if (
+    !is_string($token) ||
+    empty($sessionToken) ||
+    !hash_equals($sessionToken, $token)
+) {
+    http_response_code(403);
+
+    echo json_encode([
+        "success" => false,
+        "message" => "Invalid security token."
+    ]);
+
+    exit;
+}
+
+// Retrieve and validate input
+$bookId = filter_input(
+    INPUT_POST,
+    'book_id',
+    FILTER_VALIDATE_INT
+);
+
+$action = $_POST['action'] ?? '';
+
+if (!$bookId || $bookId < 1 ||
+    !in_array($action, ['add', 'decrease', 'remove'], true)) {
+
+    http_response_code(400);
+
+    echo json_encode([
+        "success" => false,
+        "message" => "Invalid request."
+    ]);
+
+    exit;
+}
+
+$quantity = $_SESSION['cart'][$bookId] ?? 0;
+
+// Add or increase quantity
+if ($action === 'add') {
+
+    $stmt = $dbConnect->prepare(
+        "SELECT stock FROM books
+        WHERE id = :id
+        AND is_active = TRUE"
     );
 
-    $action = $_POST['action'] ?? '';
+    $stmt->execute(['id' => $bookId]);
+    $book = $stmt->fetch();
 
-    if (!$bookId || $bookId < 1 ||
-        !in_array($action, ['add', 'decrease', 'remove'], true)) {
-
-        http_response_code(400);
+    if (!$book || $quantity >= $book['stock']) {
+        http_response_code(409);
 
         echo json_encode([
             "success" => false,
-            "message" => "Invalid request."
+            "message" => "Stock limit reached or book unavailable."
         ]);
 
         exit;
     }
 
-    $quantity = $_SESSION['cart'][$bookId] ?? 0;
+    $_SESSION['cart'][$bookId] = $quantity + 1;
 
-    // Add or increase quantity
-    if ($action === 'add') {
+// Decrease quantity
+} elseif ($action === 'decrease') {
 
-        $stmt = $dbConnect->prepare(
-            "SELECT stock FROM books
-            WHERE id = :id
-            AND is_active = TRUE"
-        );
-
-        $stmt->execute(['id' => $bookId]);
-        $book = $stmt->fetch();
-
-        if (!$book || $quantity >= $book['stock']) {
-            http_response_code(409);
-
-            echo json_encode([
-                "success" => false,
-                "message" => "Stock limit reached or book unavailable."
-            ]);
-
-            exit;
-        }
-
-        $_SESSION['cart'][$bookId] = $quantity + 1;
-
-    // Decrease quantity
-    } elseif ($action === 'decrease') {
-
-        if ($quantity > 1) {
-            $_SESSION['cart'][$bookId]--;
-        } else {
-            unset($_SESSION['cart'][$bookId]);
-        }
-
-    // Remove the entire item
-    } elseif ($action === 'remove') {
-
+    if ($quantity > 1) {
+        $_SESSION['cart'][$bookId]--;
+    } else {
         unset($_SESSION['cart'][$bookId]);
-
     }
 
-    // Return updated cart to JavaScript
-    echo json_encode([
-        "success" => true,
-        "cart" => (object) $_SESSION['cart'],
-        "count" => array_sum($_SESSION['cart'])
-    ]);
+// Remove the entire item
+} elseif ($action === 'remove') {
+
+    unset($_SESSION['cart'][$bookId]);
+
+}
+
+// Return updated cart to JavaScript
+echo json_encode([
+    "success" => true,
+    "cart" => (object) $_SESSION['cart'],
+    "count" => array_sum($_SESSION['cart'])
+]);

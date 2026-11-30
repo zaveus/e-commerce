@@ -1,4 +1,3 @@
-
 const checkoutForm = document.getElementById("checkout-form");
 const checkoutMessage = document.getElementById("checkout-message");
 const submitButton = checkoutForm.querySelector("button");
